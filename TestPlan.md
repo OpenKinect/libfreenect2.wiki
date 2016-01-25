@@ -20,6 +20,7 @@ Test under full build.
 * Pausing. `pkill -USR1 Protonect` a few times.
 * Restarting the device. Exit and rerun Protonect immediately a few times. Expected: The first few runs report no device found. The last run reports 0x09000 status, waits a few seconds and works correctly.
 * Burn in test (suggested by @ahundt). Run `./Protonect -noviewer` for time as long as possible to inspect possible memory leak pattern and stability issues.
+* OpenNI2 feature test. Build with OpenNI2 dependency installed, copy `libfreenect2-openni2.*` to `OpenNI2/Drivers` run `NiViewer` or `NiViewer2` to see the visualization.
 
 #### Platform tests
 
