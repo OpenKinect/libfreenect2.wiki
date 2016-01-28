@@ -1,0 +1,13 @@
+The page is work in progress.
+
+### Platform acceleration of JPEG decoding
+
+* VA-API (Intel): good
+* VDPAU (Nvidia): no. Does not support JPEG at all.
+* Tegra: In fact in all of Nvidia's products, only Tegra has hardware JPEG decoder (A separate tegra libjpeg decoder is being worked on).
+* AMD implements JPEG decoder with OpenCL, but we don't want it to compete with depth decoding for resources. (I evaluated GPUJPEG, and it was not good.)
+* Samsung's Exynos4 provides JPEG codec via v4l2, but this is for mobile devices.
+* I looked at mpv and ffmpeg. They have no hardware acceleration for JPEG at all.
+* Chromium uses VAAPI and V4L2.
+* On Mac a new decoder is provided by @fran6co. (@fran6co: The mac decoder is not hardware accelerated yet, if they ever decide to do it my implementation is going to have it.)
+* At last, it might be possible to use hardware acceleration via DXVA2 on Intel platforms. But it is too complicated for me to navigate Microsoft APIs.
