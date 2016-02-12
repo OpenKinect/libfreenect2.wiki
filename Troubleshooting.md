@@ -8,6 +8,10 @@ Windows 7 does not have great USB 3.0 drivers. In our testing the above known wo
 
 Might be helpful to ameliorate transfer problems.
 
+##### LIBUSB_ERROR_NOTSUPPORTED
+
+The libusb is not correctly built with libusbK backend. Use some prebuilt binary from https://github.com/OpenKinect/libfreenect2/releases/tag/v0.1.0
+
 # Mac OS X
 
 ##### Verify Kinect is indeed connected to a USB 3 port.
@@ -18,7 +22,7 @@ Open "System Information" from Spotlight, go to the USB section, and verify "Xbo
 
 #### Things not to do:
 
-* **Do not run `Protonect` with sudo**. If you do this, we don't accept your bug reports.
+* **Do not run `Protonect` with sudo**. If you do this, we don't accept your bug reports. If you have permission problem, set up the udev rules as instructed.
 * Do not use scripts under `depends/` directory to build things unless instructed or you know what you are doing. If you have done so, remove any generated files under `depends/` directory.
 
 #### Hardware issues
@@ -66,10 +70,12 @@ For Ubuntu 14.04, `sudo apt-get install linux-image-generic-lts-wily` (4.2) or `
 
 Caveat: May interfere with Nvidia graphics driver.
 
+Some user reports upgrading to 4.2 solves `bulk transfer failed: LIBUSB_ERROR_TIMEOUT` on `NEC Corporation uPD720200`.
+
 ##### Check `dmesg` after running `Protonect`.
 
 * `Not enough bandwidth for new device state`: Your hardware does not have required bandwidth for the Kinect, even if it supports USB 3.
-* `ERROR Transfer event TRB DMA ptr not part of current TD. xHCI host not responding to stop endpoint command. Assuming host is dying, halting host`: Major bugs in the XHCI driver, your USB 3 controller is not well supported by the OS.
+* `ERROR Transfer event TRB DMA ptr not part of current TD. xHCI host not responding to stop endpoint command. Assuming host is dying, halting host`: Major bugs in the XHCI driver, your USB 3 controller is not well supported by the OS. (May appear as LIBUSB_ERROR_NO_DEVICE)
 * `WARN Event TRB for slot x ep y with no TDs queued?`: Harmless warning.
 * `xHCI xhci_drop_endpoint called with disabled ep`: Useless warning removed after kernel 4.0.
 * `page allocation failure: order:7` in `proc_do_submiturb`: USB buffer allocation fails due to memory fragmentation. Reserve memory `sudo sysctl -w vm.min_free_kbytes=65536` or more (but always less than 5% of total memory) to mitigate this.
@@ -88,7 +94,7 @@ Some 3.x kernels need `# echo 0 > /sys/module/i915/parameters/enable_cmd_parser`
 
 `# echo 64 > /sys/module/usbcore/parameters/usbfs_memory_mb`, or maybe `128`. Don't set it too large.
 
-#### Library issues
+#### Library and driver issues
 ##### Enable libusb debug logging
 
 `LIBUSB_DEBUG=3 ./Protonect`
@@ -100,3 +106,9 @@ This outputs INFO and ERROR level messages from libusb to the console.
 `glxinfo | grep OpenGL`
 
 Either the "OpenGL core profile version string" or the "OpenGL version string" must be greater than 3.1. If not, you don't have required graphics driver or you have not installed one correctly. Also, you should not see `llvmpipe` which is a software OpenGL renderer.
+
+Insufficient version may appear as `GLFW error 65543 The requested client API version is unavailable.`
+
+##### (OpenCL only) Smoke test OpenCL driver
+
+`clinfo` should show the OpenCL setup information.
