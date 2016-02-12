@@ -1,6 +1,4 @@
-# Troubleshooting Guide
-
-## Windows
+# Windows
 
 ##### Try upgrading USB 3 controller driver
 
@@ -10,13 +8,13 @@ Windows 7 does not have great USB 3.0 drivers. In our testing the above known wo
 
 Might be helpful to ameliorate transfer problems.
 
-## Mac OS X
+# Mac OS X
 
 ##### Verify Kinect is indeed connected to a USB 3 port.
 
 Open "System Information" from Spotlight, go to the USB section, and verify "Xbox NUI Sensor" is under "USB 3.0 SuperSpeed Bus" not "High-Speed Bus". If this is not the case, try unplugging the Kinect from power source with the USB cable connected, and plug the power again, then verify.
 
-## Linux
+# Linux
 
 #### Hardware issues
 ##### Verify Kinect is indeed connected to a USB 3 port.
