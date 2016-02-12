@@ -32,19 +32,19 @@ Open "System Information" from Spotlight, go to the USB section, and verify "Xbo
 
 Example:
 ```
-/:  Bus 03.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M            <-- USB 3 controller driver
-    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/1p, 5000M                   <-- Kinect adaptor
-        |__ Port 1: Dev 8, If 0, Class=Vendor Specific Class, Driver=, 5000M   <-- Kinect sensor, first interface
-        |__ Port 1: Dev 8, If 1, Class=Vendor Specific Class, Driver=, 5000M
-        |__ Port 1: Dev 8, If 2, Class=Audio, Driver=snd-usb-audio, 5000M
-        |__ Port 1: Dev 8, If 3, Class=Audio, Driver=snd-usb-audio, 5000M
-/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/9p, 480M
-    |__ Port 1: Dev 3, If 0, Class=Hub, Driver=hub/1p, 480M
-    |__ Port 8: Dev 2, If 0, Class=Video, Driver=uvcvideo, 480M
-    |__ Port 8: Dev 2, If 1, Class=Video, Driver=uvcvideo, 480M
-/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=ehci-pci/3p, 480M
-    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/8p, 480M
-        |__ Port 5: Dev 12, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+Bus 03.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M            <-- USB 3 controller driver
+|__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/1p, 5000M                   <-- Kinect adaptor
+    |__ Port 1: Dev 8, If 0, Class=Vendor Specific Class, Driver=, 5000M   <-- Kinect sensor, first interface
+    |__ Port 1: Dev 8, If 1, Class=Vendor Specific Class, Driver=, 5000M
+    |__ Port 1: Dev 8, If 2, Class=Audio, Driver=snd-usb-audio, 5000M
+    |__ Port 1: Dev 8, If 3, Class=Audio, Driver=snd-usb-audio, 5000M
+Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/9p, 480M
+|__ Port 1: Dev 3, If 0, Class=Hub, Driver=hub/1p, 480M
+|__ Port 8: Dev 2, If 0, Class=Video, Driver=uvcvideo, 480M
+|__ Port 8: Dev 2, If 1, Class=Video, Driver=uvcvideo, 480M
+Bus 01.Port 1: Dev 1, Class=root_hub, Driver=ehci-pci/3p, 480M
+|__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/8p, 480M
+    |__ Port 5: Dev 12, If 0, Class=Human Interface Device, Driver=usbhid, 12M
 ```
 
 We have seen people trying to connect Kinect to USB 2 ports.
