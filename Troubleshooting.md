@@ -16,6 +16,11 @@ Open "System Information" from Spotlight, go to the USB section, and verify "Xbo
 
 # Linux
 
+#### Things not to do:
+
+* **Do not run `Protonect` with sudo**. If you do this, we don't accept your bug reports.
+* Do not use scripts under `depends/` directory to build things unless instructed or you know what you are doing. If you have done so, remove any generated files under `depends/` directory.
+
 #### Hardware issues
 ##### Verify Kinect is indeed connected to a USB 3 port.
 
