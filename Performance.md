@@ -2,7 +2,7 @@ The page is work in progress.
 
 ### Platform acceleration of JPEG decoding
 
-* VA-API (Intel): Good
+* VA-API (Intel, Linux): Good
 * Intel Media SDK (Intel, Windows): possible to implement
 * VDPAU (Nvidia): No. Does not support JPEG at all.
 * Tegra: In fact in all of Nvidia's products, only Tegra has hardware JPEG decoder (A separate tegra libjpeg decoder is being worked on).
