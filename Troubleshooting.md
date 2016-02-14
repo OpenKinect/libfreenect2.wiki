@@ -18,6 +18,12 @@ The libusb is not correctly built with libusbK backend. Use some prebuilt binary
 
 Open "System Information" from Spotlight, go to the USB section, and verify "Xbox NUI Sensor" is under "USB 3.0 SuperSpeed Bus" not "High-Speed Bus". If this is not the case, try unplugging the Kinect from power source with the USB cable connected, and plug the power again, then verify.
 
+##### `Abort trap: 6` on Macs with Nvidia GPUs using OpenGL
+
+Use gdb or lldb to obtain a stack trace. Users report it happens in `gldCreateDevice()` in `GeForceGLDriver`.
+
+This is a known bug in Nvidia OpenGL driver without resolution. You can use the workarounds: use the OpenCL depth processor, or use https://gfx.io/ to force OpenGL to use the Intel GPU.
+
 # Linux
 
 #### Things not to do:
