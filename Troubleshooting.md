@@ -12,6 +12,8 @@ Might be helpful to ameliorate transfer problems.
 
 The libusb is not correctly built with libusbK backend. Use some prebuilt binary from https://github.com/OpenKinect/libfreenect2/releases/tag/v0.1.0
 
+Also check the build log of `install_libusb_vs201?.cmd` to look for any errors that disable the libusbK backend.
+
 # Mac OS X
 
 ##### Verify Kinect is indeed connected to a USB 3 port.
