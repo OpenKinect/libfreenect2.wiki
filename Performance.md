@@ -13,7 +13,7 @@
 <tr><td>CUDA/TegraJPEG</td><td>9.59201 10.1711 10.7408 11.5411 20.2425 mean=10.8238 std=0.529091</td><td>11.8931 11.962 12.1092 12.3543 20.1383 mean=12.256 std=0.846912</td><td>CUDA:4% TegraJPEG:4% USB:59% Reg:76%</td></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad W540 (Intel i7-4800MQ, Nvidia Quadro K2100M); Ubuntu 14.04, kernel 4.2.0-29, gcc 4.8.4, CUDA 7.5</th></tr>
 <tr><td>CPU/TurboJPEG</td><td>177.368 178.725 184.239 232.401 237.202 mean=192.605 std=17.612</td><td>13.5816 13.9677 14.6258 22.746 24.4688 mean=15.3834 std=2.26277</td><td>CPU:91% TurboJPEG:45% USB:7% Reg:2%</td></tr>
-<tr><td>OpenGL/TurboJPEG</td><td>8.55666 13.9514 16.1583 18.1522 26.7371 mean=16.1974 std=1.87477</td><td>13.583 13.6906 14.8395 16.6675 24.4041 mean=14.887 std=1.2095</td><td>OpenGL:9% TurboJPEG:45% USB:9% Reg:12%</td></tr>
+<tr><td>Intel-OpenGL/TurboJPEG</td><td>8.55666 13.9514 16.1583 18.1522 26.7371 mean=16.1974 std=1.87477</td><td>13.583 13.6906 14.8395 16.6675 24.4041 mean=14.887 std=1.2095</td><td>OpenGL:9% TurboJPEG:45% USB:9% Reg:12%</td></tr>
 <tr><td>Intel-OpenCL/VAAPI</td><td>9.70148 10.455 11.9606 16.42 23.1066 mean=12.6258 std=2.05783</td><td>4.03962 4.10536 4.64751 6.73393 10.8338 mean=4.99849 std=0.907321</td><td>OpenCL:4% VAAPI:2% USB:9% Reg:13%</td></tr>
 <tr><td>CUDA/VAAPI</td><td>3.81637 4.03557 4.06498 4.10873 7.7775 mean=4.07313 std=0.101962</td><td>4.04017 4.09998 4.5888 8.64204 16.0589 mean=5.15824 std=1.53683</td><td>CUDA:15% VAAPI:2% USB:9% Reg:15%</td></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad W540 (Intel i7-4800MQ, Nvidia Quadro K2100M); Windows 8.1, Visual Studio 2015, Intel OpenCL SDK 2016</th></tr>
