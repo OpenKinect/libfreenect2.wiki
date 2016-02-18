@@ -22,6 +22,46 @@ plot "/tmp/1" u (0):($0-0.5):(0):4:($0-0.5-0.2):($0-0.5+0.2):ytic(1) with boxxye
 pause -1
 -->
 
+### Benchmarking instructions
+
+Setup:
+
+1. Report CPU and GPU models
+2. Report OS version (include kernel version if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
+3. Report date of testing.
+4. Build with `-DENABLE_CXX11=ON`
+5. Set environment variable `export LIBFREENECT2_DETAILED_TIMING=1`.
+
+Test cases:
+
+* Linux
+
+Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).
+
+1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/VAAPI `./bin/Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA/VAAPI `./bin/Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
+5. CUDA/TegraJPEG `./bin/Protonect -noviewer cuda` - The Jetson TK1 pipeline
+
+* Windows
+
+1. CPU/TurboJPEG `.\install\bin\Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/TurboJPEG `.\install\bin\Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/TurboJPEG `.\install\bin\Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA/TurboJPEG `.\install\bin\Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
+
+* Mac OS X
+
+1. CPU/TurboJPEG `./bin/Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/VT `./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. OpenCL/VT `./bin/Protonect -noviewer cl` - The OpenCL pipeline
+
+If a particular configuration is tested but fails:
+1. If the failure is a known unsolved issue, report it.
+2. If the failure is a solved issue that can be fixed by the user, do not report it.
+
+### Raw tables
 <table>
 <tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad X240 (Intel i7-4600U); Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
@@ -44,49 +84,6 @@ pause -1
 <tr><td></td><td></td><td></td><td></td></tr>
 <tr><td></td><td></td><td></td><td></td></tr>
 </table>
-
-Benchmarking setup:
-
-1. Report CPU and GPU models
-2. Report OS version (include kernel version if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
-3. Report date of testing.
-4. Build with `-DENABLE_CXX11=ON`
-5. Set environment variable `export LIBFREENECT2_DETAILED_TIMING=1`.
-
-Benchmarking cases:
-
-* Linux
-
-Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).
-
-
-1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. Intel-OpenCL/VAAPI `./bin/Protonect -noviewer cl` - The full Intel pipeline
-4. CUDA-OpenCL/VAAPI `./bin/Protonect -noviewer cl` - The how-poorly-does-Nvidia-support-OpenCL pipeline
-5. CUDA/VAAPI `./bin/Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
-6. CUDA/TegraJPEG `./bin/Protonect -noviewer cuda` - The Jetson TK1 pipeline
-
-* Windows
-
-1. CPU/TurboJPEG `.\install\bin\Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/TurboJPEG `.\install\bin\Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. Intel-OpenCL/TurboJPEG `.\install\bin\Protonect -noviewer cl` - The full Intel pipeline
-4. CUDA/TurboJPEG `.\install\bin\Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
-
-* Mac OS X
-
-1. CPU/TurboJPEG `./bin/Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/VT `./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. OpenCL/VT `./bin/Protonect -noviewer cl` - The OpenCL pipeline
-
-If a particular configuration is tested but fails:
-1. If the failure is a known unsolved issue, report it.
-2. If the failure is a solved issue that can be fixed by the user, do not report it.
-
-TODO: Maybe use `-gpu=0` or `-gpu=1` to select GPU?
-
-The page is work in progress.
 
 ### Platform acceleration of JPEG decoding
 
