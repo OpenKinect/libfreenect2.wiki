@@ -25,25 +25,25 @@ Benchmarking cases:
 Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).
 
 
-1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. Intel-OpenCL/VAAPI `Protonect -noviewer cl` - The full Intel pipeline
-4. CUDA-OpenCL/VAAPI `Protonect -noviewer cl` - The how-poorly-does-Nvidia-support-OpenCL pipeline
-5. CUDA/VAAPI `Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
-6. CUDA/TegraJPEG `Protonect -noviewer cuda` - The Jetson TK1 pipeline
+1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/VAAPI `./bin/Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA-OpenCL/VAAPI `./bin/Protonect -noviewer cl` - The how-poorly-does-Nvidia-support-OpenCL pipeline
+5. CUDA/VAAPI `./bin/Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
+6. CUDA/TegraJPEG `./bin/Protonect -noviewer cuda` - The Jetson TK1 pipeline
 
 * Windows
 
-1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/TurboJPEG `Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. Intel-OpenCL/TurboJPEG `Protonect -noviewer cl` - The full Intel pipeline
-4. CUDA/TurboJPEG `Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
+1. CPU/TurboJPEG `.\install\bin\Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/TurboJPEG `.\install\bin\Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/TurboJPEG `.\install\bin\Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA/TurboJPEG `.\install\bin\Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
 
 * Mac OS X
 
-1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/VT `Protonect -noviewer gl` - The OpenGL compatibility pipeline
-3. OpenCL/VT `Protonect -noviewer cl` - The OpenCL pipeline
+1. CPU/TurboJPEG `./bin/Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/VT `./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. OpenCL/VT `./bin/Protonect -noviewer cl` - The OpenCL pipeline
 
 If a particular configuration is tested but fails:
 1. If the failure is a known unsolved issue, report it.
