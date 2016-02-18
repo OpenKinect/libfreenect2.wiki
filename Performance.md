@@ -12,7 +12,7 @@ Benchmarking cases:
 
 * Linux
 
-Use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Iris mode to report per core usage).
+Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Iris mode to report per core usage).
 
 
 1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer cpu` - The pure software pipeline
