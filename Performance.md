@@ -1,5 +1,15 @@
 ### Benchmark
 
+<table>
+<tr><th colspan=4>Intel i7-4600U; Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
+<tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
+<tr><td>CPU/TurboJPEG</td><td>211.717 222.087 233.171 256.851 304.558 mean=234.497 std=12.0616</td><td>15.7237 15.8093 16.5118 20.6042 37.9908 mean=17.2682 std=1.97223</td><td>CPU:95% TurboJPEG:50% USB:10% Reg:3%</td></tr>
+<tr><td>OpenGL/TurboJPEG</td><td>14.2609 14.8663 21.6813 23.0952 37.1771 mean=20.4175 std=2.95671</td><td>15.2525 16.8032 19.4003 22.8167 41.6874 mean=19.4453 std=2.10631</td><td>OpenGL:17% TurboJPEG:60% USB:20% Reg:16%</td></tr>
+<tr><td>Intel-OpenCL/VAAPI</td><td>12.9236 13.5946 14.1522 16.4632 29.1926 mean=14.4144 std=1.05776</td><td>4.81327 4.8892 4.99418 5.45149 11.5202 mean=5.08095 std=0.298308</td><td>OpenCL:6% VAAPI:3% USB:15% Reg:15%</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</table>
 Benchmarking setup:
 
 1. Report CPU and GPU models
@@ -12,7 +22,7 @@ Benchmarking cases:
 
 * Linux
 
-Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Iris mode to report per core usage).
+Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).
 
 
 1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer cpu` - The pure software pipeline
