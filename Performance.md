@@ -1,16 +1,25 @@
 ### Benchmark
 
 <table>
-<tr><th colspan=4>Feb 17, 2016: ThinkPad x240 (Intel i7-4600U); Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
+<tr><th colspan=4>Feb 17, 2016: ThinkPad X240 (Intel i7-4600U); Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
 <tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
 <tr><td>CPU/TurboJPEG</td><td>211.717 222.087 233.171 256.851 304.558 mean=234.497 std=12.0616</td><td>15.7237 15.8093 16.5118 20.6042 37.9908 mean=17.2682 std=1.97223</td><td>CPU:95% TurboJPEG:50% USB:10% Reg:3%</td></tr>
 <tr><td>OpenGL/TurboJPEG</td><td>14.2609 14.8663 21.6813 23.0952 37.1771 mean=20.4175 std=2.95671</td><td>15.2525 16.8032 19.4003 22.8167 41.6874 mean=19.4453 std=2.10631</td><td>OpenGL:17% TurboJPEG:60% USB:20% Reg:16%</td></tr>
 <tr><td>Intel-OpenCL/VAAPI</td><td>12.9236 13.5946 14.1522 16.4632 29.1926 mean=14.4144 std=1.05776</td><td>4.81327 4.8892 4.99418 5.45149 11.5202 mean=5.08095 std=0.298308</td><td>OpenCL:6% VAAPI:3% USB:15% Reg:15%</td></tr>
-<tr><th colspan=4>Feb 17, 2016: Jetson TK1 (ARMs, Tegra K1); Ubuntu 14.04, kernel 3.10.40, gcc 4.8.4</th></tr>
+<tr><th colspan=4>Feb 17, 2016: Jetson TK1 (ARMs, Tegra K1); Ubuntu 14.04, kernel 3.10.40, gcc 4.8.4, CUDA 6.5</th></tr>
 <tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
 <tr><td>CPU/TurboJPEG</td><td>1196.93 1225.1 1232.61 1319.89 1356.19 mean=1242.61 std=30.2808</td><td>31.6025 38.3982 38.6873 43.1643 55.0731 mean=39.4813 std=2.26751</td><td>CPU:98% TurboJPEG:60% USB:36% Reg:3%</td></tr>
 <tr><td>OpenGL/TurboJPEG</td><td>17.2772 20.1502 21.9076 23.6485 49.9671 mean=21.702 std=1.41032</td><td>41.5806 46.2578 47.2497 50.1534 59.9174 mean=47.5074 std=1.48139</td><td>OpenGL:47% TurboJPEG:65% USB:60% Reg:64%</td></tr>
 <tr><td>CUDA/TegraJPEG</td><td>9.59201 10.1711 10.7408 11.5411 20.2425 mean=10.8238 std=0.529091</td><td>11.8931 11.962 12.1092 12.3543 20.1383 mean=12.256 std=0.846912</td><td>CUDA:4% TegraJPEG:4% USB:59% Reg:76%</td></tr>
+<tr><th colspan=4>Feb 17, 2016: ThinkPad W540 (Intel i7-4800MQ, Nvidia Quadro K2100M); Ubuntu 14.04, kernel 4.2.0-29, gcc 4.8.4, CUDA 7.5</th></tr>
+<tr><td>CPU/TurboJPEG</td><td>177.368 178.725 184.239 232.401 237.202 mean=192.605 std=17.612</td><td>13.5816 13.9677 14.6258 22.746 24.4688 mean=15.3834 std=2.26277</td><td>CPU:91% TurboJPEG:45% USB:7% Reg:2%</td></tr>
+<tr><td>OpenGL/TurboJPEG</td><td>8.55666 13.9514 16.1583 18.1522 26.7371 mean=16.1974 std=1.87477</td><td>13.583 13.6906 14.8395 16.6675 24.4041 mean=14.887 std=1.2095</td><td>OpenGL:9% TurboJPEG:45% USB:9% Reg:12%</td></tr>
+<tr><td>Intel-OpenCL/VAAPI</td><td>9.70148 10.455 11.9606 16.42 23.1066 mean=12.6258 std=2.05783</td><td>4.03962 4.10536 4.64751 6.73393 10.8338 mean=4.99849 std=0.907321</td><td>OpenCL:4% VAAPI:2% USB:9% Reg:13%</td></tr>
+<tr><td>CUDA/VAAPI</td><td>3.81637 4.03557 4.06498 4.10873 7.7775 mean=4.07313 std=0.101962</td><td>4.04017 4.09998 4.5888 8.64204 16.0589 mean=5.15824 std=1.53683</td><td>CUDA:15% VAAPI:2% USB:9% Reg:15%</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
 <tr><td></td><td></td><td></td><td></td></tr>
 </table>
 
