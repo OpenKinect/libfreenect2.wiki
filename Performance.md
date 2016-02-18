@@ -9,14 +9,33 @@ Benchmarking setup:
 
 Benchmarking cases:
 
+* Linux
+
 1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
-2. OpenGL/TurboJPEG `Protonect -noviewer gl` - The OpenGL default pipeline
-3. Intel/OpenCL/VAAPI `Protonect -noviewer cl` - The Intel Beignet/VAAPI pipeline (Linux only)
-4. Nvidia/OpenCL/VAAPI `Protonect -noviewer cl` - How poor does Nvidia support OpenCL?
-5. Nvidia/CUDA/VAAPI `Protonect -noviewer cuda` - The Nvidia pipeline
+2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/VAAPI `Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA-OpenCL/VAAPI `Protonect -noviewer cl` - The how-poorly-does-Nvidia-support-OpenCL pipeline
+5. CUDA/VAAPI `Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
 6. CUDA/TegraJPEG `Protonect -noviewer cuda` - The Jetson TK1 pipeline
 
-May use `-gpu=0` or `-gpu=1` to select GPU?
+* Windows
+
+1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/TurboJPEG `Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. Intel-OpenCL/TurboJPEG `Protonect -noviewer cl` - The full Intel pipeline
+4. CUDA/TurboJPEG `Protonect -noviewer cuda` - The Nvidia and VAAPI mixed pipeline
+
+* Mac OS X
+
+1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
+2. OpenGL/VT `Protonect -noviewer gl` - The OpenGL compatibility pipeline
+3. OpenCL/VT `Protonect -noviewer cl` - The OpenCL pipeline
+
+If a particular configuration is tested but fails:
+1. If the failure is a known unsolved issue, report it.
+2. If the failure is a solved issue that can be fixed by the user, do not report it.
+
+TODO: Maybe use `-gpu=0` or `-gpu=1` to select GPU?
 
 The page is work in progress.
 
