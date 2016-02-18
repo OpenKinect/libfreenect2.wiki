@@ -4,8 +4,9 @@ Benchmarking setup:
 
 1. Report CPU and GPU models
 2. Report OS version (include kernel version if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
-3. Build with `-DENABLE_CXX11=ON`
-4. Set environment variable `export LIBFREENECT2_DETAILED_TIMING=1`.
+3. Report date of testing.
+4. Build with `-DENABLE_CXX11=ON`
+5. Set environment variable `export LIBFREENECT2_DETAILED_TIMING=1`.
 
 Benchmarking cases:
 
