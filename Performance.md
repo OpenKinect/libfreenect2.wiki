@@ -1,5 +1,27 @@
 ### Benchmark
 
+[[benchmark.png]]
+
+<!--
+set term qt font "Helvetica Neue"
+set xrange [0:53]
+set yrange [11.5:-1]
+set key right bottom
+set ytics offset 0,-0.5
+set xtics ("" 0,"16.7 (60Hz)" 16.667, "33.3 (30Hz)" 33.333)
+set style fill solid 0.2 noborder
+set grid xtics
+set xlabel "Run time per frame (ms)"
+Hz(ms) = sprintf("%.0fHz", 1000.0/ms)
+plot "/tmp/1" u (0):($0-0.5):(0):4:($0-0.5-0.2):($0-0.5+0.2):ytic(1) with boxxyerrorbars lc 1 title "Depth median", \
+           "" u   4:($0-0.5):3:5:($0-0.5-0.1):($0-0.5+0.1) with boxxyerrorbars lc 1 fillstyle solid 0.4 title "Depth 5-95% percentile", \
+           "" u   (0):($0-0.5):(Hz($4)) with labels left offset -0.5,0 font "Helvetica Neue,7" notitle, \
+           "" u (0):($0-0.1):(0):11:($0-0.1-0.2):($0-0.1+0.2) with boxxyerrorbars lc 3 title "RGB median", \
+           "" u  11:($0-0.1):10:12:($0-0.1-0.1):($0-0.1+0.1) with boxxyerrorbars lc 3 fillstyle solid 0.4 title "RGB 5-95% percentile", \
+           "" u   (0):($0-0.1):(Hz($11)) with labels left offset -0.5,0 font "Helvetica Neue,7" notitle
+pause -1
+-->
+
 <table>
 <tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad X240 (Intel i7-4600U); Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
