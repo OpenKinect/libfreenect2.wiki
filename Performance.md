@@ -2,8 +2,8 @@
 
 Benchmarking setup:
 
-1. For each hardware setup: Report hardware models, including: CPU, GPU, USB controller
-2. For each software setup: Report software versions, including: OS version (kernel version only if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
+1. Report CPU and GPU models
+2. Report OS version (kernel version only, if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
 3. Build with `-DENABLE_CXX11=ON`
 4. Set environment variable `export LIBFREENECT2_DETAILED_TIMING=1`.
 
