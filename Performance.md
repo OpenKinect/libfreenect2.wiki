@@ -12,7 +12,7 @@ Benchmarking cases:
 
 * Linux
 
-1. CPU/TurboJPEG `Protonect -noviewer cpu` - The pure software pipeline
+1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer cpu` - The pure software pipeline
 2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none Protonect -noviewer gl` - The OpenGL compatibility pipeline
 3. Intel-OpenCL/VAAPI `Protonect -noviewer cl` - The full Intel pipeline
 4. CUDA-OpenCL/VAAPI `Protonect -noviewer cl` - The how-poorly-does-Nvidia-support-OpenCL pipeline
