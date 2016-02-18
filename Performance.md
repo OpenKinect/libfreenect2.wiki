@@ -80,8 +80,15 @@ If a particular configuration is tested but fails:
 <tr><td>Intel-OpenGL/TurboJPEG</td><td>12.2028 12.5374 12.9779 15.0185 172.046 mean=13.3322 std=3.61579</td><td>14.6684 16.0605 16.3927 18.4994 31.9244 mean=16.8039 std=1.25351</td><td>(No usage stats)</td></tr>
 <tr><td>Nvidia-OpenGL/TurboJPEG</td><td>5.16722 5.38771 11.4718 11.7794 163.966 mean=9.50424 std=3.86527</td><td>14.4331 14.5297 14.6954 15.0413 26.9313 mean=14.7962 std=0.723257</td><td>N/A</td></tr>
 <tr><td>CUDA/TurboJPEG</td><td>(VS2015 not supported by CUDA 7.5)</td><td>N/A</td><td>N/A</td></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
+<tr><th colspan=4>Feb 18, 2016: ThinkPad W540 (Intel i7-4800MQ, Nvidia Quadro K2100M); Windows 8.1, Visual Studio 2013, Intel OpenCL SDK 2016, CUDA 7.5</th></tr>
+<tr><td>Intel-OpenGL/TurboJPEG</td><td>12.4188 12.5586 12.878 13.6519 87.9265 mean=13.0355 std=1.60253</td><td>12.7974 14.1773 14.3069 15.4161 24.7421 mean=14.4687 std=0.733611</td><td>N/A</td></tr>
+<tr><td>Nvidia-OpenGL/TurboJPEG</td><td>4.1188 4.42405 11.1658 12.0736 40.8151 mean=9.3866 std=3.08662</td><td>13.9013 14.0636 14.1788 14.7703 25.0648 mean=14.2977 std=0.620528</td><td>N/A</td></tr>
+<tr><td>Nvidia-OpenCL/TurboJPEG</td><td>9.54604 9.67225 9.86232 9.96686 14.1282 mean=9.8599 std=0.129916</td><td>13.9557 14.0743 14.1716 14.2906 18.5743 mean=14.183 std=0.127545</td><td>N/A</td></tr>
+<tr><td>Intel-OpenCL/TurboJPEG</td><td>4.45599 4.85779 5.3706 5.76746 6.92993 mean=5.35864 std=0.278621</td><td>14.0522 14.178 14.3122 14.5418 16.2471 mean=14.3355 std=0.161894</td><td>N/A</td></tr>
+<tr><td>CPU-OpenCL/TurboJPEG</td><td>9.27766 10.114 10.4177 10.859 17.6673 mean=10.409 std=0.276858</td><td>14.4666 14.6331 15.1691 22.6319 24.5121 mean=16.1868 std=2.52044</td><td>N/A</td></tr>
+<tr><td>CUDA/TurboJPEG</td><td>3.85118 3.89224 3.90669 3.9542 5.60971 mean=3.91251 std=0.0374401</td><td>14.0438 14.0986 14.1818 14.4149 25.0375 mean=14.3003 std=0.616492</td><td>N/A</td></tr>
+<tr><td></td><td></td><td></td><td>N/A</td></tr>
+<tr><td></td><td></td><td></td><td>N/A</td></tr>
 </table>
 
 ### Platform acceleration of JPEG decoding
