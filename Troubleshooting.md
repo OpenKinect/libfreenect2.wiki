@@ -133,3 +133,16 @@ Insufficient version may appear as `GLFW error 65543 The requested client API ve
 ##### (OpenCL only) Smoke test OpenCL driver
 
 `clinfo` should show the OpenCL setup information.
+
+##### Jetson TK1 issues
+
+External USB 3 extension cards or USB hub may interfere with the Kinect. The built-in blue USB 3 port is tested to be working.
+
+USB 3.0 must be enabled and USB autosuspend must be disabled. Edit `/boot/extlinux/extlinux.conf` to change `usb_port_owner_info=0` to `usb_port_owner_info=2` and add `usbcore.autosuspend=-1`.
+
+Udev rules must be set up. See above.
+
+You may need to maximize CPU and GPU clock to maintain basic Kinect functionalities, see http://elinux.org/Jetson/Performance for instructions.
+
+If the Kinect is plugged in during boot, it may not work. Reconnecting or plugging in Kinect2 after the system boots.
+
