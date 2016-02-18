@@ -18,7 +18,7 @@
 <tr><td>CUDA/VAAPI</td><td>3.81637 4.03557 4.06498 4.10873 7.7775 mean=4.07313 std=0.101962</td><td>4.04017 4.09998 4.5888 8.64204 16.0589 mean=5.15824 std=1.53683</td><td>CUDA:15% VAAPI:2% USB:9% Reg:15%</td></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad W540 (Intel i7-4800MQ, Nvidia Quadro K2100M); Windows 8.1, Visual Studio 2015, Intel OpenCL SDK 2016</th></tr>
 <tr><td>Intel-OpenGL/TurboJPEG</td><td>12.2028 12.5374 12.9779 15.0185 172.046 mean=13.3322 std=3.61579</td><td>14.6684 16.0605 16.3927 18.4994 31.9244 mean=16.8039 std=1.25351</td><td>(No usage stats)</td></tr>
-<tr><td>Nvidia-OpenGL/TurboJPEG</td><td>14.4331 14.5297 14.6954 15.0413 26.9313 mean=14.7962 std=0.723257</td><td>14.4331 14.5297 14.6954 15.0413 26.9313 mean=14.7962 std=0.723257</td><td>N/A</td></tr>
+<tr><td>Nvidia-OpenGL/TurboJPEG</td><td>5.16722 5.38771 11.4718 11.7794 163.966 mean=9.50424 std=3.86527</td><td>14.4331 14.5297 14.6954 15.0413 26.9313 mean=14.7962 std=0.723257</td><td>N/A</td></tr>
 <tr><td>CUDA/TurboJPEG</td><td>(VS2015 not supported by CUDA 7.5)</td><td>N/A</td><td>N/A</td></tr>
 <tr><td></td><td></td><td></td><td></td></tr>
 <tr><td></td><td></td><td></td><td></td></tr>
