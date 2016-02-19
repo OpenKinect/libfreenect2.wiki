@@ -64,6 +64,11 @@ If a particular configuration is tested but fails:
 ### Raw tables
 <table>
 <tr><th>Configuration</th><th>Depth (min, 5%, median, 95%, max, mean, std)</th><th>RGB (min, 5%, median, 95%, max, mean, std)</th><th>Thread per core usage</th></tr>
+<tr><th colspan=4>Feb 19, 2016: Intel i7-4770K (@4.1GHz), GTX 980Ti; Ubuntu 14.04, kernel 4.2.0-29, gcc 4.8.5</th></tr>
+<tr><td>CPU/TurboJPEG</td><td>194.328 196.617 200.837 212.289 225.055 mean=201.911 std=4.65475</td><td>12.0173 12.2656 13.1827 19.4198 22.4747 mean=13.6461 std=1.78962</td><td>CPU:90% TurboJPEG:40% USB:5% Reg:3%</td></tr>
+<tr><td>Nvidia-OpenGL/TurboJPEG</td><td>3.22797 3.36801 8.02571 9.06995 108.705 mean=7.09752 std=2.96411</td><td>11.9735 12.2769 13.5689 19.4342 28.3156 mean=14.3881 std=2.23828</td><td>OpenGL:26% TurboJPEG:44% USB:6% Reg:20%</td></tr>
+<tr><td>Nvidia-OpenCL/VAAPI</td><td>1.07144 1.08136 1.0924 1.145 2.46014 mean=1.1035 std=0.0599953</td><td>4.14765 4.1658 4.66865 7.72171 11.1335 mean=4.98485 std=1.18519</td><td>OpenCL:3% VAAPI:2% USB:6% Reg:18%</td></tr>
+<tr><td>CUDA/VAAPI</td><td>0.857415 0.861542 0.868286 0.924719 3.31855 mean=0.882014 std=0.0699696</td><td>4.12401 4.14701 4.6825 10.9971 11.2794 mean=5.18491 std=1.60745</td><td>CUDA:5% VAAPI:2% USB:6% Reg:22%</td></tr>
 <tr><th colspan=4>Feb 17, 2016: ThinkPad X240 (Intel i7-4600U); Debian stretch, kernel 4.4.1, gcc 5.3.1</th></tr>
 <tr><td>CPU/TurboJPEG</td><td>211.717 222.087 233.171 256.851 304.558 mean=234.497 std=12.0616</td><td>15.7237 15.8093 16.5118 20.6042 37.9908 mean=17.2682 std=1.97223</td><td>CPU:95% TurboJPEG:50% USB:10% Reg:3%</td></tr>
 <tr><td>OpenGL/TurboJPEG</td><td>14.2609 14.8663 21.6813 23.0952 37.1771 mean=20.4175 std=2.95671</td><td>15.2525 16.8032 19.4003 22.8167 41.6874 mean=19.4453 std=2.10631</td><td>OpenGL:17% TurboJPEG:60% USB:20% Reg:16%</td></tr>
