@@ -3,24 +3,25 @@
 [[benchmark.png]]
 
 <!--
-set term pdfcairo enhanced size 6,4 font "Helvetica Neue"
+set term pdfcairo enhanced size 6.5,4.333 font "Helvetica Neue"
 set output "benchmark.pdf"
 set xrange [0:53]
-set yrange [19.5:-1]
-set key right bottom
+set yrange [24.5:-1]
+set key at 52,1
 set ytics out scale 0 offset 0,-0.2 right
 set xtics ("" 0,"16.7 (60Hz)" 16.667, "33.3 (30Hz)" 33.333)
 set style fill solid 0.2 noborder
 set grid xtics
 set title "{/=20 Run time per frame (ms)}"
 Hz(ms) = sprintf("%.0fHz", 1000.0/ms)
-plot "/tmp/1" u (0):(stringcolumn(1) eq "setup"?$0-0.1:1/0):(stringcolumn(2).' '.stringcolumn(3).' '.stringcolumn(4).' '.stringcolumn(5).' '.stringcolumn(6).' '.stringcolumn(7).' '.stringcolumn(8).' '.stringcolumn(9)) with labels offset 0.2,0 left notitle, \
-           "" u (0):($0-0.5):(0):4:($0-0.5-0.2):($0-0.5+0.2):ytic(1) with boxxyerrorbars lc 1 title "Depth median", \
+
+plot "/tmp/1" u (stringcolumn(1) eq "@"?0:1/0):($0-0.1):(stringcolumn(2).' '.stringcolumn(3).' '.stringcolumn(4).' '.stringcolumn(5).' '.stringcolumn(6).' '.stringcolumn(7).' '.stringcolumn(8).' '.stringcolumn(9).' '.stringcolumn(10)) with labels offset 0.2,0 left notitle, \
+           "" u (stringcolumn(1) eq "@"?1/0:0):($0-0.5):(0):4:($0-0.5-0.2):($0-0.5+0.2):ytic(1) with boxxyerrorbars lc 1 title "Depth median", \
            "" u   4:($0-0.5):3:5:($0-0.5-0.1):($0-0.5+0.1) with boxxyerrorbars lc 1 fillstyle solid 0.4 title "Depth 5-95% percentile", \
-           "" u   (0):($0-0.5):(Hz($4)) with labels left offset 0.2,0 font "Helvetica Neue,9" notitle, \
-           "" u (0):($0-0.1):(0):11:($0-0.1-0.2):($0-0.1+0.2) with boxxyerrorbars lc 3 title "RGB median", \
+           "" u   (stringcolumn(1) eq "@"?1/0:0):($0-0.5):(Hz($4)) with labels left offset 0.2,0 font "Helvetica Neue,9" notitle, \
+           "" u (stringcolumn(1) eq "@"?1/0:0):($0-0.1):(0):11:($0-0.1-0.2):($0-0.1+0.2) with boxxyerrorbars lc 3 title "RGB median", \
            "" u  11:($0-0.1):10:12:($0-0.1-0.1):($0-0.1+0.1) with boxxyerrorbars lc 3 fillstyle solid 0.4 title "RGB 5-95% percentile", \
-           "" u   (0):($0-0.1):(Hz($11)) with labels left offset 0.2,0 font "Helvetica Neue,9" notitle
+           "" u   (stringcolumn(1) eq "@"?1/0:0):($0-0.1):(Hz($11)) with labels left offset 0.2,0 font "Helvetica Neue,9" notitle
 -->
 
 ### Benchmarking instructions
