@@ -1,6 +1,6 @@
 ### Benchmark
 
-[[benchmark.png]]
+[[[benchmark.png]]](https://github.com/OpenKinect/libfreenect2/wiki/benchmark.png)
 
 <!--
 set term pdfcairo enhanced size 6.5,4.333 font "Helvetica Neue"
