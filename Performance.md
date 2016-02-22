@@ -31,6 +31,7 @@ Setup:
 2. Report OS version (include kernel version if Linux), compiler version, API versions (OpenGL/CUDA/OpenCL if you can find it)
 3. Report date of testing.
 4. Build with `-DENABLE_CXX11=ON -DENABLE_PROFILING=ON`
+5. `export LOGFILE=/dev/null`
 
 Test cases:
 
