@@ -36,7 +36,7 @@ Test cases:
 
 * Linux
 
-Also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).
+(If you feel like, also use `top -d1` visually to report per thread usage (`H` thread view, `V` tree view, `I` Irix mode to report per core usage).)
 
 1. CPU/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer cpu` - The pure software pipeline
 2. OpenGL/TurboJPEG `LIBVA_DRIVER_NAME=none ./bin/Protonect -noviewer gl` - The OpenGL compatibility pipeline
