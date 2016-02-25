@@ -26,6 +26,10 @@ Use gdb or lldb to obtain a stack trace. Users report it happens in `gldCreateDe
 
 This is a known bug in Nvidia OpenGL driver without resolution. You can use the workarounds: use the OpenCL depth processor, or use https://gfx.io/ to force OpenGL to use the Intel GPU.
 
+##### Thunderbolt / USB 3.0 adaptor
+
+A user reported the Kinect was able to work with the adaptor under OS X 10.10, but not under OS X 10.11. USB 3 hubs and adaptors generally add to hardware instability for USB isochronous transfers.
+
 # Linux
 
 #### Things not to do:
