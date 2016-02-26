@@ -56,6 +56,27 @@ PCIe v1.x single lane bandwidth is 2 Gbps, not enough for the isochronous endpoi
 
 Though this is obtained from `wBytesPerInterval`, it is alternatively determined by `(Mult+1)*(bMaxBurst+1)*wMaxPacketSize`. `bMaxBurst` is 10 on lsusb output, thus making it short of 49152 which is the current maximum allowed value for `wBytesPerInterval` in Linux kernel. I don't know where the value of `bMaxBurst` originates from, but it can't be set by the kernel. If it's set by the Kinect firmware, this value is probably cross platform.
 
+### Other USB limits
+
+libusb: submit_iso_transfer(transfer):
+- `number of URBs = 1 + (num_iso_packets * packet length)/6MB`
+
+kernel `usb/core/devio.c`:
+```
+USBDEVFS_URB_TYPE_ISO
+if number_of_packets > 128, return -EINVAL
+/*
+ * arbitrary limit need for USB 3.0
+ * bMaxBurst (0~15 allowed, 1~16 packets)
+ * bmAttributes (bit 1:0, mult 0~2, 1~3 packets)
+ * sizemax: 1024 * 16 * 3 = 49152
+ */
+if isopkt[u].length > 49152, return -EINVAL
+
+if totlen >= USBFS_XFER_MAX, return -EINVAL
+if usbfs_increase_memory_usage(totlen + structs), return -ENOMEM
+```
+
 ----
 
 ### Design of alternative transfer pool.
@@ -78,6 +99,35 @@ The 10-th "sub-layer" is not actually used for depth computation, so the first 9
 ```
 
 So maybe in the future, a stream "non-parser" will just take a libusb buffer, check its lengths, and send that to depth processors without doing any copying based parsing. This will also reduce the number of transfers required.
+
+### Zerocopy design
+
+Before:
+- (kernel) DMA to kernel memory
+- (kernel) copy_to_user() user buffer
+- (stream parser) memcpy() assembles small pieces to a whole frame buffer
+- ~~(opencl/cuda) memcpy() to a page locked memory~~ (already removed)
+- (opencl/cuda) DMA to GPU memory
+- (opencl/cuda) DMA result to CPU memory
+
+Use usb zerocopy:
+- (kernel) DMA to user memory
+- (stream parser) memcpy() assembles small pieces to a page-locked frame
+- (opencl/cuda) DMA to GPU memory
+- (opencl/cuda) DMA result to CPU memory
+
+Use non-stream parser:
+- (kernel) DMA to kernel memory
+- (kernel) copy_to_user() page-locked user buffer
+- (stream parser) length and signature validation only, no memcpy()
+- (opencl/cuda) DMA to GPU memory
+- (opencl/cuda) DMA result to CPU memory
+
+Use usb zerocopy and non-stream parser:
+- (kernel) DMA to user memory
+- (stream parser) length and signature validation only, no memcpy()
+- (opencl/cuda) DMA to GPU memory
+- (opencl/cuda) DMA result to CPU memory
 
 ### USB audio
 
