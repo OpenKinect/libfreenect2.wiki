@@ -77,6 +77,10 @@ if totlen >= USBFS_XFER_MAX, return -EINVAL
 if usbfs_increase_memory_usage(totlen + structs), return -ENOMEM
 ```
 
+AppleUSBXHCI::UIMCreateIsochTransfer:
+```
+if ( (command->GetNumFrames() == 0) || (command->GetNumFrames() > 1000) ), "bad frameCount"
+```
 ----
 
 ### Design of alternative transfer pool.
