@@ -91,7 +91,7 @@ Probably not working:
 
 ##### Try upgrading the kernel
 
-For Ubuntu 14.04, `sudo apt-get install linux-image-generic-lts-wily` (4.2) or `linux-image-generic-lts-vivid` (3.19). (Or `linux-image-generic-lts-xenial` when it becomes available.)
+For Ubuntu 14.04, `sudo apt-get install linux-generic-lts-wily` (4.2) or `linux-generic-lts-vivid` (3.19). (Or `linux-generic-lts-xenial` when it becomes available.)
 
 Caveat: May interfere with Nvidia graphics driver.
 
