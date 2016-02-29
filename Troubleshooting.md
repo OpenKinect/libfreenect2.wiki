@@ -95,7 +95,7 @@ For Ubuntu 14.04, `sudo apt-get install linux-generic-lts-wily` (4.2) or `linux-
 
 Caveat: May interfere with Nvidia graphics driver.
 
-Some user reports upgrading to 4.2 solves `bulk transfer failed: LIBUSB_ERROR_TIMEOUT` on `NEC Corporation uPD720200`.
+Ubuntu kernel >=3.19.0-41 and <=3.19.0-47 had a bug that made some USB controllers (e.g. NEC uPD720200) get `bulk transfer failed: LIBUSB_ERROR_TIMEOUT` errors. Updating to later kernels solves this.
 
 ##### Check `dmesg` after running `Protonect`.
 
