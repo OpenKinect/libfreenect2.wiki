@@ -14,6 +14,21 @@ The libusb is not correctly built with libusbK backend. Use some prebuilt binary
 
 Also check the build log of `install_libusb_vs201?.cmd` to look for any errors that disable the libusbK backend.
 
+##### Windows 7: Hangs after a while
+
+Try setting environment variables to use different IR transfer pool sizes: `LIBFREENECT2_IR_PACKETS=64` (packets per transfer, default 8) and `LIBFREENECT2_IR_TRANSFERS=4` (number of transfers in the queue, default 60).
+
+##### Multiple Kinects
+
+Try to use less but larger transfers with the environment variables:
+
+* `LIBFREENECT2_RGB_TRANSFER_SIZE=1048576` (default 0x4000)
+* `LIBFREENECT2_RGB_TRANSFERS=3` (default 20)
+* `LIBFREENECT2_IR_PACKETS=128` (or 64, default 8)
+* `LIBFREENECT2_IR_TRANSFERS=4` (or 8, default 60)
+
+This is because there is a limit on how many file descriptors that can be polled at once, and this limit is not accounted for in libusb.
+
 # Mac OS X
 
 ##### Verify Kinect is indeed connected to a USB 3 port.
