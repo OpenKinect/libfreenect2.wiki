@@ -167,6 +167,8 @@ If the Kinect is plugged in during boot, it may not work. Reconnecting or pluggi
 
 ##### Jetson TX1 issues
 
+Update: Nvidia has posted a preliminary firmware patch which resolves the following problem. The patch is here: https://devtalk.nvidia.com/default/topic/919354/jetson-tx1/usb-3-transfer-failures/post/4899105/#4899105
+
 Jetson TX1 is known to not have working depth transfers. The symptoms are `low-level USB error -18` with `LIBUSB_DEBUG=4`, and a lot of `WARN Event TRB for slot 3 ep 8 with no TDs queued?` in dmesg.
 
 The only working configuration reported so far is to have a uPD720202 extension card, and patch libusb to change `MAX_ISO_BUFFER_LENGTH` from `49152 * 128` to `49152`.
