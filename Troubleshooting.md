@@ -141,6 +141,20 @@ Some 3.x kernels need `# echo 0 > /sys/module/i915/parameters/enable_cmd_parser`
 
 This outputs INFO and ERROR level messages from libusb to the console.
 
+##### (CUDA 8.0) Fails to build third-party apps with `clReleaseMemObject@OPENCL_1.0`
+
+See #804.
+
+libfreenect2 is linked with `libOpenCL.so` from the standard OpenCL ICD loader `ocl-icd-libopencl1` for which it requires versioned dynamic symbols. CUDA 8.0 installs `/etc/ld.so.conf.d/cuda-8-0.conf` which puts `/usr/local/cuda-8.0/targets/x86_64-linux/lib` as the top search path for dynamic library and CUDA 8.0 also provides a worse copy of `libOpenCL.so` in that search path.
+
+CUDA's copy of `libOpenCL.so` does not provide versioned dynamic symbols (`clXXX@OpenCL_1.0`, the part after `@` is the version) therefore during build time GCC will fail with `undefined reference to clXXX@OpenCL_1.0` and during run time the app will report `no version information available (required by the app)` but still manages to continue.
+
+Solutions:
+
+* The solution to the root cause is `sudo mv /etc/ld.so.conf.d/cuda-8-0.conf /etc/ld.so.conf.d/zz_cuda-8-0.conf` but this will be reverted every time CUDA packages are updated. Nvidia must take action if this change is to persist.
+* If you have a prebuilt libfreenect2 (or any library linked with ocl-icd) and can't rebuild it, build your own program with `LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu make` to override CUDA's library path.
+* If you can rebuild libfreenect2 (or any library linked with ocl-icd), build it with `cmake .. -DCMAKE_INSTALL_RPATH=/usr/lib/x86_64-linux-gnu` to override CUDA's library path. Note this is an ugly hack which you should stop using after Nvidia properly resolves this problem.
+
 ##### (OpenGL only) Check driver version
 
 `glxinfo | grep OpenGL`
