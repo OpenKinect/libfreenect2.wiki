@@ -145,9 +145,9 @@ This outputs INFO and ERROR level messages from libusb to the console.
 
 See #804.
 
-libfreenect2 is linked with `libOpenCL.so` from the standard OpenCL ICD loader `ocl-icd-libopencl1` for which it requires versioned dynamic symbols. CUDA 8.0 installs `/etc/ld.so.conf.d/cuda-8-0.conf` which puts `/usr/local/cuda-8.0/targets/x86_64-linux/lib` as the top search path for dynamic library and CUDA 8.0 also provides a worse copy of `libOpenCL.so` in that search path.
+libfreenect2 is linked with `libOpenCL.so` from the standard OpenCL ICD loader `ocl-icd-libopencl1` for which it requires versioned dynamic symbols. CUDA 8.0 installs `/etc/ld.so.conf.d/cuda-8-0.conf` which puts `/usr/local/cuda-8.0/targets/x86_64-linux/lib` as the top search path for dynamic library and CUDA 8.0 also provides a worse copy of `libOpenCL.so` without versioned symbols in that path.
 
-CUDA's copy of `libOpenCL.so` does not provide versioned dynamic symbols (`clXXX@OpenCL_1.0`, the part after `@` is the version) therefore during build time GCC will fail with `undefined reference to clXXX@OpenCL_1.0` and during run time the app will report `no version information available (required by the app)` but still manages to continue.
+Therefore during build time GCC will fail with `undefined reference to clXXX@OpenCL_1.0` and during run time the app will report `no version information available (required by the app)` but still manages to continue.
 
 Solutions:
 
