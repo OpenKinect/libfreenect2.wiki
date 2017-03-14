@@ -153,7 +153,7 @@ Solutions:
 
 * The solution to the root cause is `sudo mv /etc/ld.so.conf.d/cuda-8-0.conf /etc/ld.so.conf.d/zz_cuda-8-0.conf` but this will be reverted every time CUDA packages are updated. Nvidia must take action if this change is to persist.
 * If you have a prebuilt libfreenect2 (or any library linked with ocl-icd) and can't rebuild it, build your own program with `LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu make` to override CUDA's library path.
-* If you can rebuild libfreenect2 (or any library linked with ocl-icd), build it with `cmake .. -DCMAKE_INSTALL_RPATH=/usr/lib/x86_64-linux-gnu` to override CUDA's library path. Note this is an ugly hack which you should stop using after Nvidia properly resolves this problem.
+* (This workaround has been coded in) If you can rebuild libfreenect2 (or any library linked with ocl-icd), build it with `cmake .. -DCMAKE_INSTALL_RPATH=/usr/lib/x86_64-linux-gnu` to override CUDA's library path. Note this is an ugly hack which you should stop using after Nvidia properly resolves this problem.
 
 ##### (OpenGL only) Check driver version
 
