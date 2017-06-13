@@ -87,7 +87,7 @@ if ( (command->GetNumFrames() == 0) || (command->GetNumFrames() > 1000) ), "bad 
 
 I am looking at if using less transfers and more packets per transfer is a good idea for Linux. One problem with Linux kernel is that kmalloc of more than 2MB is discouraged, so transfers with buffer size of more than 2MB probably are not a good idea. MacOSX's kernel may or may not have the same issue.
 
-The transfer timing pattern looks like this (`a`: a 33792-byte packet; `b`: a 28312-byte packet; `.`: an empty packet; each `aaaaaaaab` is a 2986480-byte depth "sub-layer")
+The transfer timing pattern looks like this (`a`: a 33792-byte packet; `b`: a 28312-byte packet; `.`: an empty packet; each `aaaaaaaab` is a 298648-byte depth "sub-layer")
 ```
 aaaaaaaab.aaaaaaaab...aaaaaaaab.aaaaaaaab...aaaaaaaab.aaaaaaaab..aaaaaaaab..aaaaaaaab...aaaaaaaab................................aaaaaaaab.................................................................................................................................
 aaaaaaaab.aaaaaaaab..aaaaaaaab..aaaaaaaab..aaaaaaaab..aaaaaaaab..aaaaaaaab.aaaaaaaab...aaaaaaaab................................aaaaaaaab.................................................................................................................................
